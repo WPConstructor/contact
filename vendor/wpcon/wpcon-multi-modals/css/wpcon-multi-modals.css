@@ -1,0 +1,67 @@
+/* Modal buttons */
+.wpcon-mm-button {
+	padding: 6px 11px;
+	background-color: transparent;
+	border-radius: 8px;
+	border: 1px solid grey;
+}
+
+.wpcon-mm-button:active,
+.wpcon-mm-button:focus-visible {
+	border: 1px solid #0073aa;
+	outline: 1px solid #0073aa;
+	outline-offset: 0;
+}
+
+/* Buttons container */
+.wpcon-mm-buttons-container {
+	margin-top: 15px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.wpcon-mm-control-button {
+	margin-left: 15px;
+}
+
+.wpcon-mm-container *:focus{
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+.wpcon-mm-container *:focus-visible{
+	outline: 2px solid #0073aa !important;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/*********************************************
+*               Wait animation               *
+**********************************************/
+.wpcon-spinner {
+	animation: wpcon-rotate 0.7s linear infinite;
+	transform-origin: center;
+}
+
+@keyframes wpcon-rotate {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.wpcon-mm-modalWait {
+	text-align: center;
+}
+
+.wpcon-spinner circle {
+	fill: none;
+	stroke: #007bff;
+	stroke-width: 8;
+	stroke-linecap: round;
+	stroke-dasharray: 40, 151.2;
+	stroke-dashoffset: 40;
+}

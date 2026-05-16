@@ -1,0 +1,12 @@
+.wpcon-s-color-box{
+    width:18px;
+    height:18px;
+    display:inline-block;
+    border: 1px solid black;
+    position:absolute;
+    margin-top:3px;
+}
+
+.wpcon-s-block-theme-palette-label{
+    padding-left:30px;
+}
