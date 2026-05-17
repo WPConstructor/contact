@@ -1,0 +1,46 @@
+{
+    "name": "wpconstructor/contact",
+    "description": "Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "WPConstructor",
+            "homepage": "https://wpconstructor.com/contact",
+            "role": "Developer"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "wpconstructor/plugin-version": "^1.0"
+    },
+    "require-dev": {
+        "wpconstructor/scripts": "*",
+        "phpunit/phpunit": "^9.6",
+        "phpstan/phpstan": "^2.1",
+        "php-stubs/wordpress-stubs": "^6.9",
+        "squizlabs/php_codesniffer": "^3.13",
+        "wp-coding-standards/wpcs": "^3.3",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "scripts": {
+        "build": "php vendor/wpconstructor/scripts/bin/build-zip.php",
+        "cfp": "php vendor/wpconstructor/scripts/bin/cfp.php",
+        "lint": "vendor/bin/phpcs",
+        "stan": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/phpunit --colors=auto tests",
+        "backup:plugin": "php vendor/wpconstructor/scripts/bin/backup-plugin.php",
+        "backup:all-plugins": "php vendor/wpconstructor/scripts/bin/backup-all-plugins.php"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

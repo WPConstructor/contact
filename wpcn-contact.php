@@ -1,54 +1,41 @@
 <?php
+/**
+ * Plugin Name: WPConstructor Contact
+ * Plugin URI: https://wpconstructor.com/plugins/wpconstructor-contact/
+ * Description: Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.
+ * Version: 0.3.0
+ * Requires at least: 6.0
+ * Requires PHP: 7.1
+ * Author: WPConstructor
+ * Author URI: https://wpconstructor.com
+ * License: GPL-3.0-or-later http://www.gnu.org/licenses/gpl-3.0.txt
+ * Text Domain: wpcn-contact
+ * Domain Path: /languages
+ *
+ * @package    WPConstructor\Contact
+ */
+
 /** 
  * WPConstructor Contact main file.
  *
- * This file serves as the main entry point for the WPConstructor Contact plugin.
+ * This file handles the entry point of the WPConstructor Contact plugin.
+ * It sets up a class autoloading and calls the \WPConstructor\TermsEnhancer\Bootstrap Class
+ * which handles the bootstraping of this plugin.
  *
- * @package    WPConContact
+ * @copyright  2026 by WPConstructor
+ * @license    GPL-3.0-or-later http://www.gnu.org/licenses/gpl-3.0.txt
  * @version    1.0.0 
- * @since      1.0.0
- * @copyright  © 2024 by WPConstructor
- * @license
- *
- * GPL-3.0+ http://www.gnu.org/licenses/gpl-3.0.txt
- *
- * This file is part of WPConstructor Contact.
- *
- * WPConstructor Contact is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * WPConstructor Contact is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with WPConstructor Contact . If not, see <https://www.gnu.org/licenses/>.
+ * @since      1.0.0 
  */
 
-/*
-@wordpress-plugin
-Plugin Name: WPConstructor Contact
-Plugin URI: https://wpconstructor.com/plugins/wpcon-contact/
-Description: Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.
-Version: 0.2.0
-Requires at least: 5.5.0
-Requires PHP: 7.1.0
-Author: WPConstructor
-Author URI: https://wpconstructor.com
-License: GPL-3.0+
-Text Domain: wpcon-contact
-Domain path: /languages
-*/
+namespace WPConstructor\Contact;
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die();
 }
 
-define( 'WPCON_CONTACT_VERSION', '1.0.0' );
+define( 'WPCN_CONTACT_VERSION', '1.0.0' );
 define( 'WPCON_CONTACT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPCON_CONTACT_URL', plugin_dir_url( __FILE__ ) );
 
@@ -60,7 +47,7 @@ $wpcon_contact_shortcode_used = false;
 
 // Shortcode.
 add_shortcode(
-	'wpconstr_contact',
+	'wpcn_contact',
 	function () use ( &$wpcon_contact_shortcode_used ) {
 		$wpcon_contact_shortcode_used = true;
 
