@@ -42,6 +42,13 @@ class Shortcode {
 	private bool $css_done = false;
 
 	/**
+	 * Whether the assets have been enqueued?
+	 *
+	 * @var bool
+	 */
+	private bool $enqueued = false;
+
+	/**
 	 * Get singleton instance.
 	 *
 	 * @return Shortcode
@@ -74,13 +81,6 @@ class Shortcode {
 			array( $this, 'render' )
 		);
 	}
-
-	/**
-	 * Whether the assets have been enqueued?
-	 *
-	 * @var bool
-	 */
-	private bool $enqueued = false;
 
 	/**
 	 * Render shortcode output.
