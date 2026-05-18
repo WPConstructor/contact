@@ -1,5 +1,7 @@
 /* global wpconContact, grecaptcha */
 
+alert('yes');
+
 document.addEventListener('DOMContentLoaded', () => {
 	const form = document.getElementById('wpcn-contact-form');
 

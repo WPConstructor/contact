@@ -39,7 +39,6 @@ if (! wp_doing_ajax() && isset( $_GET['action'] ) && sanitize_text_field( wp_uns
  * @return void Outputs JSON response and exits.
  */
 function contact_handle_send() {
-	
 
 	// Honeypot check.
 	if ( ! empty( $_POST['wpcn_website'] ) ) {

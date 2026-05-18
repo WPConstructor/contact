@@ -26,7 +26,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $request The request vars.
  * @return void
  */
-function check_request( array $request ) {
+function get_request() {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing
+	
+    // Sanitize and extract form fields.
+	$name      = sanitize_text_field( isset( $_POST['wpcn_name'] ) ? wp_unslash( $_POST['wpcn_name'] ) : '' );
+	$email     = sanitize_email( isset( $_POST['wpcn_email'] ) ? wp_unslash( $_POST['wpcn_email'] ) : '' );
+	$subject   = sanitize_text_field( isset( $_POST['subject'] ) ? wp_unslash( $_POST['wpcn_subject'] ) : '' );
+	$message   = sanitize_textarea_field( wp_unslash( isset( $_POST['message'] ) ? $_POST['wpcn_message'] : '' ) );
+	$recaptcha = sanitize_text_field( isset( $_POST['recaptcha'] ) ? wp_unslash( $_POST['recaptcha'] ) : '' );
+    // phpcs:enable
+	if (
+		'' === trim( $name ) ||
+		'' === trim( $email ) ||
+		'' === trim( $subject ) ||
+		'' === trim( $message )
+	) {
+		error( __( 'You must fill out all fields.', 'wpcn-contact' ) );
+		return;
+	}
 }
 
 /**

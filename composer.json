@@ -29,6 +29,11 @@
         "wp-coding-standards/wpcs": "^3.3",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
     },
+    "autoload": {
+        "psr-4": {
+            "WPConstructor\\Contact\\": "src/"
+        }
+    },
     "scripts": {
         "build": "php vendor/wpconstructor/scripts/bin/build-zip.php",
         "cfp": "php vendor/wpconstructor/scripts/bin/cfp.php",
