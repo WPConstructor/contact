@@ -217,6 +217,8 @@ final class Shortcode {
 
 			</div>
 
+			<div id="wpcon-contact-result"></div>
+
 			<?php if ( ! empty( $atts['recaptcha'] ) ) : ?>
 				<div
 					class="g-recaptcha"
