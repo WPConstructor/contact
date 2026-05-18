@@ -1,4 +1,4 @@
-/* global wpconContact, grecaptcha */
+/* global wpcnContact, grecaptcha */
 
 document.addEventListener('DOMContentLoaded', () => {
 	const form = document.getElementById('wpcn-contact-form');
@@ -14,9 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
 		try {
 			const formData = new FormData(form);
 			formData.append('action', 'wpcon_contact_send');
-			formData.append('wpcn_contact_nonce', wpconContact.nonce);
+			formData.append('wpcn_contact_nonce', wpcnContact.nonce);
 
-			const response = await fetch(wpconContact.ajaxurl, {
+			const response = await fetch(wpcnContact.ajaxurl, {
 				method: 'POST',
 				body: formData,
 				credentials: 'same-origin'
@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				result.textContent = res.data || 'Something went wrong.';
 			}
 		} catch (error) {
+			console.log(error);
 			result.textContent = 'An error occurred. Please try again.';
 		}
 	});
