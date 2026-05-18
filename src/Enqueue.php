@@ -5,8 +5,7 @@
  * Handles enqueuing of frontend scripts and styles, including
  * AJAX localization and optional Google reCAPTCHA loading.
  *
- * This class uses the Singleton pattern to ensure assets are
- * registered only once per request.
+ * This class handles the registration and enqueuing of frontend assets.
  *
  * @package WPConstructor\Contact
  * @since 1.0.0
@@ -17,16 +16,9 @@
 namespace WPConstructor\Contact;
 
 /**
- * Enqueue class (Singleton).
+ * Enqueue class.
  */
 final class Enqueue {
-
-	/**
-	 * Singleton instance.
-	 *
-	 * @var Enqueue|null
-	 */
-	private static ?Enqueue $instance = null;
 
 	/**
 	 * Whether Google reCAPTCHA is required.
@@ -36,23 +28,9 @@ final class Enqueue {
 	private bool $using_google_recaptcha = false;
 
 	/**
-	 * Get singleton instance.
-	 *
-	 * @return Enqueue
-	 */
-	public static function instance(): Enqueue {
-
-		if ( null === self::$instance ) {
-			self::$instance = new self();
-		}
-
-		return self::$instance;
-	}
-
-	/**
 	 * Constructor.
 	 */
-	private function __construct() {
+	public function __construct() {
 		$this->init();
 	}
 

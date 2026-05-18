@@ -76,6 +76,13 @@ final class Shortcode {
 	}
 
 	/**
+	 * Whether the assets have been enqueued?
+	 *
+	 * @var bool
+	 */
+	private bool $enqueued = false;
+
+	/**
 	 * Render shortcode output.
 	 *
 	 * @param array $atts Shortcode attributes.
@@ -83,8 +90,10 @@ final class Shortcode {
 	 */
 	public function render( $atts ): string {
 
-		if ( ! wp_script_is( 'wpcn-contact', 'enqueued' ) ) {
-			Enqueue::instance();
+		// Call Enqueue only once.
+		if ( false === $this->enqueued ) {
+			new Enqueue();
+			$this->enqueued = true;
 		}
 
 		$atts = shortcode_atts(
