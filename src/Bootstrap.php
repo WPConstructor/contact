@@ -16,7 +16,7 @@ namespace WPConstructor\Contact;
 /**
  * Bootstrap class (Normal).
  */
-final class Bootstrap {
+class Bootstrap {
 
 	/**
 	 * Constructor.

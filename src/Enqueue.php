@@ -18,7 +18,7 @@ namespace WPConstructor\Contact;
 /**
  * Enqueue class.
  */
-final class Enqueue {
+class Enqueue {
 
 	/**
 	 * Whether Google reCAPTCHA is required.

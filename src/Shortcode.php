@@ -18,7 +18,7 @@ namespace WPConstructor\Contact;
 /**
  * Shortcode class.
  */
-final class Shortcode {
+class Shortcode {
 
 	/**
 	 * Singleton instance.

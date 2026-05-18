@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 				result.textContent = res.data || 'Something went wrong.';
 			}
 		} catch (error) {
-			console.log(error);
 			result.textContent = 'An error occurred. Please try again.';
 		}
 	});
