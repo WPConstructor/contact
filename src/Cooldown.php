@@ -21,10 +21,13 @@ class Cooldown {
 	 * @version 1.0.0
 	 * @since 1.0.0
 	 *
-	 * @param string $ip The ip to check.
-	 * @return bool False if blocked, true if ok.
+	 * @param string $ip The ip to check. 'get' (default) to get the current user ip.
+	 * @return bool False if blocked, true if not blocked.
 	 */
-	public function check_cool_down( $ip ) {
+	public function check_cool_down( string $ip = 'get' ): bool {
+		if ( 'get' === $ip ) {
+			$ip = UserIP::get_ip();
+		}
 		$last_sent = get_transient( 'wpcon_contact_last_' . $ip );
 		return ! $last_sent;
 	}
@@ -35,10 +38,13 @@ class Cooldown {
 	 * @version 1.0.0
 	 * @since 1.0.0
 	 *
-	 * @param string $ip The ip to set.
+	 * @param string $ip The ip to set. 'get' (default) to get the current user ip.
 	 * @return void
 	 */
-	public function set_cool_down( $ip ) {
+	public function set_cool_down( string $ip = 'get' ): void {
+		if ( 'get' === $ip ) {
+			$ip = UserIP::get_ip();
+		}
 		set_transient( 'wpcon_contact_last_' . $ip, time(), 5 * MINUTE_IN_SECONDS );
 	}
 }
