@@ -17,6 +17,8 @@ namespace WPConstructor\Contact;
 
 /**
  * Enqueue class.
+ *
+ * Handles the registration and enqueuing of frontend assets.
  */
 class Enqueue {
 
