@@ -16,7 +16,7 @@ namespace WPConstructor\Contact;
  *
  * Handles safe retrieval of the client IP address.
  */
-class Ip {
+class UserIP {
 
 	/**
 	 * Get the client IP address.
