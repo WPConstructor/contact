@@ -4,8 +4,6 @@
  *
  * Registers plugin hooks and initializes functionality.
  *
- * Minimum PHP Version: 7.4 (due to typed properties)
- *
  * @package WPConstructor\Contact
  */
 
