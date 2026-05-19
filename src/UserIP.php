@@ -19,6 +19,13 @@ namespace WPConstructor\Contact;
 class UserIP {
 
 	/**
+	 * Cached IP address.
+	 *
+	 * @var string|false|null
+	 */
+	private static $cached_ip = null;
+
+	/**
 	 * Get the client IP address.
 	 *
 	 * Uses Cloudflare header if available, otherwise falls back to REMOTE_ADDR.
@@ -28,19 +35,26 @@ class UserIP {
 	 */
 	public static function get_ip(): string|false {
 
+		if ( null !== self::$cached_ip ) {
+			return self::$cached_ip;
+		}
+
 		// Cloudflare support (trusted edge header).
 		if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-			// $ip gets sanitized afterwoods.
-            // phpcs:ignore
-			return self::sanitize_ip( $_SERVER['HTTP_CF_CONNECTING_IP'] );
+			// $ip gets sanitized afterwards.
+			// phpcs:ignore
+			self::$cached_ip = self::sanitize_ip( $_SERVER['HTTP_CF_CONNECTING_IP'] );
+			return self::$cached_ip;
 		}
 
 		// Fallback to direct server IP.
-		// $ip gets sanitized afterwoods.
-        // phpcs:ignore
+		// $ip gets sanitized afterwards.
+		// phpcs:ignore
 		$ip = $_SERVER['REMOTE_ADDR'] ?? '';
 
-		return self::sanitize_ip( $ip );
+		self::$cached_ip = self::sanitize_ip( $ip );
+
+		return self::$cached_ip;
 	}
 
 	/**
