@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 /**
  * Plugin bootstrap loader.
  *
@@ -11,10 +11,10 @@
 
 namespace WPConstructor\Contact;
 
-// phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
-
 /**
  * Bootstrap class (Normal).
+ *
+ * Initializes the plugin by registering hooks and shortcodes.
  */
 class Bootstrap {
 
