@@ -71,14 +71,15 @@ class Enqueue {
 			'wpcnContact',
 			array(
 				'ajaxurl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'wpcn_contact_nonce' ),
+				'nonce'   => wp_create_nonce( 'wpcn_contact_send' ),
+				'recaptcha_site_key' => defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) ? WPCONSTR_RECAPTCHA_SITE_KEY : '',
 			)
 		);
 
-		if ( $this->using_google_recaptcha ) {
+		if ( defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) && ! empty( WPCONSTR_RECAPTCHA_SITE_KEY ) ) {
 			wp_enqueue_script(
 				'google-recaptcha',
-				'https://www.google.com/recaptcha/api.js',
+				'https://www.google.com/recaptcha/api.js?render=' . WPCONSTR_RECAPTCHA_SITE_KEY,
 				array(),
 				'1.0.0',
 				true

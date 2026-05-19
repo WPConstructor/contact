@@ -42,7 +42,7 @@ class Shortcode {
 	private bool $css_done = false;
 
 	/**
-	 * Whether the assets have been enqueued?
+	 * Whether the assets have been enqueued.
 	 *
 	 * @var bool
 	 */
@@ -219,13 +219,7 @@ class Shortcode {
 
 			<div id="wpcon-contact-result"></div>
 
-			<?php if ( ! empty( $atts['recaptcha'] ) ) : ?>
-				<div
-					class="g-recaptcha"
-					data-sitekey="<?php echo esc_attr( $atts['recaptcha'] ); ?>"
-				></div>
-			<?php endif; ?>
-
+			<input type="hidden" name="wpcn_recaptcha" id="wpcn_recaptcha">
 			<?php wp_nonce_field( 'wpcn_contact_send', 'wpcn_nonce' ); ?>
 
 		</form>

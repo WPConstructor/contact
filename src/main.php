@@ -39,17 +39,32 @@ if (! wp_doing_ajax() && isset( $_GET['action'] ) && sanitize_text_field( wp_uns
  * @return void Outputs JSON response and exits.
  */
 function contact_handle_send() {
+	// Verify AJAX nonce.
+	if ( ! check_ajax_referer( 'wpcn_contact_send', 'wpcn_nonce', false ) ) {
+		error( __( 'Security check failed.', 'wpcn-contact' ) );
+	}
 
 	// Honeypot check.
 	if ( ! empty( $_POST['wpcn_website'] ) ) {
 		error( __( 'Bot detected!', 'wpcn-contact' ) );
 	}
 
-	$success = require WPCN_CONTACT_DIR . 'src/check-recaptcha.php';
+	// Extract and sanitize input.
+	$name      = sanitize_text_field( $_POST['wpcn_name'] ?? '' );
+	$email     = sanitize_email( $_POST['wpcn_email'] ?? '' );
+	$subject   = sanitize_text_field( $_POST['wpcn_subject'] ?? '' );
+	$message   = sanitize_textarea_field( $_POST['wpcn_message'] ?? '' );
+	$recaptcha = sanitize_text_field( $_POST['wpcn_recaptcha'] ?? '' );
+	$ip        = get_ip();
 
-	if ( false === $sucess ) {
+	if ( ! check_cool_down( $ip ) ) {
+		error( __( 'Please wait before sending another message.', 'wpcn-contact' ) );
+	}
+
+	$success = check_recaptcha( $recaptcha, $ip );
+
+	if ( false === $success ) {
 		error( __( 'reCAPTCHA verification failed. Please retry.', 'wpcn_contact' ) );
-		return;
 	}
 
 	// Prepare email to send to site admin.
@@ -64,7 +79,7 @@ function contact_handle_send() {
 	wp_mail( $email_to, $subject, $body, $headers );
 
 	// Set transient to enforce cooldown for this IP.
-	set_transient( 'wpcon_contact_last_' . $ip_address, time(), 5 * MINUTE_IN_SECONDS );
+	set_cool_down( $ip );
 
 	// Return success response.
 	wp_send_json_success( __( 'Message sent successfully!', 'wpcn-contact' ) );

@@ -52,13 +52,16 @@ function get_request() {
  *
  * @version 1.0.0
  * @since 1.0.0
+ *
+ * @param string $recaptcha_token The token from the frontend.
+ * @param string $ip              The IP address.
+ * @return bool
  */
-function check_recaptcha() {
+function check_recaptcha( $recaptcha_token, $ip ) {
 
-	$secret_key = WPCONSTR_RECAPTCHA_SECRET_KEY;
+	$secret_key = defined( 'WPCONSTR_RECAPTCHA_SECRET_KEY' ) ? WPCONSTR_RECAPTCHA_SECRET_KEY : '';
 	$min_score  = 0.5;
 
-	// Verify with Google.
 	$response = \wp_remote_post(
 		'https://www.google.com/recaptcha/api/siteverify',
 		array(
@@ -71,13 +74,15 @@ function check_recaptcha() {
 		)
 	);
 
-	$result = json_decode( $response, true );
+	if ( is_wp_error( $response ) ) {
+		return false;
+	}
 
-	// Validate result.
+	$result = json_decode( wp_remote_retrieve_body( $response ), true );
+
 	if (
 		empty( $result['success'] ) ||
-		$result['score'] < $min_score ||
-		'subscribe' !== $result['action']
+		( isset( $result['score'] ) && $result['score'] < $min_score )
 	) {
 		return false;
 	}
@@ -102,7 +107,7 @@ function get_ip() {
 
 		// Validates it’s a proper IP.
 		if ( \filter_var( $ip_address, FILTER_VALIDATE_IP ) !== false ) {
-			$ip = \wp_json_encode( $ip_address );
+			$ip = $ip_address;
 		}
 	}
 	return $ip;
