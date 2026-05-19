@@ -70,8 +70,8 @@ class Enqueue {
 			'wpcn-contact',
 			'wpcnContact',
 			array(
-				'ajaxurl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'wpcn_contact_send' ),
+				'ajaxurl'            => admin_url( 'admin-ajax.php' ),
+				'nonce'              => wp_create_nonce( 'wpcn_contact_send' ),
 				'recaptcha_site_key' => defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) ? WPCONSTR_RECAPTCHA_SITE_KEY : '',
 			)
 		);
