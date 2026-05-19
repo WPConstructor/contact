@@ -1,8 +1,8 @@
 <?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 /**
- * Check class for WPConstructor Contact.
+ * Cooldown class for WPConstructor Contact.
  *
- * Handles request validation, reCAPTCHA verification, and rate limiting.
+ * Handles the cool down.
  *
  * @package WPConstructor\Contact
  * @since 1.0.0
