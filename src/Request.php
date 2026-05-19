@@ -90,25 +90,4 @@ class Request {
 
 		return true;
 	}
-
-	/**
-	 * Gets the ip adress.
-	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
-	 *
-	 * @return string|false The ip address or false if not found.
-	 */
-	public function get_ip() {
-		$ip = false;
-		if ( ! empty( $_SERVER['REMOTE_ADDR'] ) && \is_string( $_SERVER['REMOTE_ADDR'] ) ) {
-			// Sanitizes the IP address.
-			$the_ip = \sanitize_text_field( \wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-			// Validates it’s a proper IP.
-			if ( \filter_var( $ip_address, FILTER_VALIDATE_IP ) !== false ) {
-				$ip = $the_ip;
-			}
-		}
-		return $ip;
-	}
 }
