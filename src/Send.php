@@ -30,6 +30,7 @@ class Send {
 
 		// Prepare email to send to site admin.
 		$email_to = get_option( 'admin_email' );
+
 		if ( defined( 'WPCN_CONTACT_EMAIL_TO' ) && ! empty( WPCN_CONTACT_EMAIL_TO ) ) {
 			$email_to = WPCN_CONTACT_EMAIL_TO;
 		}
@@ -43,17 +44,26 @@ class Send {
 
 		/**
 		 * IMPORTANT:
-		 * - "Reply-To" is used so you can reply directly to the user
-		 * - "From" should be your site domain to avoid spam issues
+		 * - "From" should use your site/domain email for deliverability
+		 * - "Reply-To" is used to respond directly to the user
 		 */
 
+		// Set "From" header (site email).
+		$site_name  = get_bloginfo( 'name' );
+		$site_email = $email_to;
+
+		$headers[] = 'From: ' . $site_name . ' <' . $site_email . '>';
+
+		// Set Reply-To header (user email).
 		if ( ! empty( $email ) ) {
-			$headers[] = 'Reply-To: ' . sprintf( '%s <%s>', $name ?: 'User', $email );
+			$reply_name  = ! empty( $name ) ? $name : 'User';
+			$reply_email = $email;
+
+			$headers[] = 'Reply-To: ' . $reply_name . ' <' . $reply_email . '>';
 		}
 
-		// Better email body formatting.
 		$body = '
-        <h2>New Contact Form Submission</h2>
+        <h2>Contact Message from ' . esc_html( $site_name ) . '</h2>
         <p><strong>Name:</strong> ' . esc_html( $name ) . '</p>
         <p><strong>Email:</strong> ' . esc_html( $email ) . '</p>
         <p><strong>Message:</strong><br>' . nl2br( esc_html( $message ) ) . '</p>';
