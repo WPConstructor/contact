@@ -10,6 +10,9 @@
     <!-- Exclude vendor -->
     <exclude-pattern>vendor/*</exclude-pattern>
 
+    <!-- Exclude tests -->
+    <exclude-pattern>tests/*</exclude-pattern>
+
     <!-- Optional: also exclude build/logs -->
     <exclude-pattern>build/*</exclude-pattern>
     <exclude-pattern>node_modules/*</exclude-pattern>
