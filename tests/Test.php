@@ -3,7 +3,7 @@ namespace Tests;
 
 use PHPUnit\Framework\TestCase;
 
-class BootstrapTest extends TestCase {
+class Test extends TestCase {
 
 	public function testAlwaysPasses() {
 		$this->assertTrue( true );
