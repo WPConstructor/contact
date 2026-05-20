@@ -3,7 +3,7 @@
  * Plugin Name: WPConstructor Contact
  * Plugin URI: https://wpconstructor.com/plugins/wpconstructor-contact/
  * Description: Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Requires at least: 6.0
  * Requires PHP: 8.2
  * Author: WPConstructor
