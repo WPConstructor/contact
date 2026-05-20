@@ -1,4 +1,8 @@
-# WPConstructor Contact (v0.4.0)
+<h1 align="center">WPConstructor Contact (v0.4)</h1>
+
+<p align="center">
+  <img src="https://wpconstructor.com/assets/images/wpconstructor-contact-logo.png" alt="WPConstructor Contact Logo" width="400">
+</p>
 
 A lightweight WordPress contact form plugin that provides a simple shortcode-based contact form with customization options, optional Google reCAPTCHA v3 support, AJAX form submission, persistent form input storage, and submission rate limiting.
 
@@ -217,5 +221,5 @@ WPConstructor Contact is released under GPL 3.0 or later licensing terms. See LI
 ## Plugin Info
 
 - Name: WPConstructor Contact
-- Version: 0.4.0
+- Version: 0.4
 - Type: WordPress Plugin
