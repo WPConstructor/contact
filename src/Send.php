@@ -52,7 +52,7 @@ class Send {
 		$site_name  = get_bloginfo( 'name' );
 		$site_email = $email_to;
 
-		$headers[] = 'From: ' . $site_name . ' <' . $site_email . '>';
+		$headers[] = 'From: ' . esc_html( $name ) . ' <' . $site_email . '>';
 
 		// Set Reply-To header (user email).
 		if ( ! empty( $email ) ) {
