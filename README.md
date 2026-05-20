@@ -25,7 +25,7 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 
 ## Installation
 
-1. Download the WPConstructor Contact plugin ZIP (v0.4.x)
+1. Download the WPConstructor Contact plugin ZIP at [WPConstructor Contact Release](https://github.com/WPConstructor/contact/releases) 
 2. Go to your WordPress Admin Panel
 3. Navigate to Plugins → Add New
 4. Click Upload Plugin
