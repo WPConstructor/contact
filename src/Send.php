@@ -41,17 +41,26 @@ class Send {
 		$message = $request['message'];
 		$subject = $request['subject'];
 
+		/**
+		 * IMPORTANT:
+		 * - "Reply-To" is used so you can reply directly to the user
+		 * - "From" should be your site domain to avoid spam issues
+		 */
+
 		if ( ! empty( $email ) ) {
-			$headers[] = "Reply-To: $name <$email>";
+			$headers[] = 'Reply-To: ' . sprintf( '%s <%s>', $name ?: 'User', $email );
 		}
 
-		// Build email body and send.
-		$body      = nl2br( "From: $name\nEmail: $email\n\nMessage:\n$message" );
-		$mail_sent = wp_mail( $email_to, $subject, $body, $headers );
+		// Better email body formatting.
+		$body = '
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ' . esc_html( $name ) . '</p>
+        <p><strong>Email:</strong> ' . esc_html( $email ) . '</p>
+        <p><strong>Message:</strong><br>' . nl2br( esc_html( $message ) ) . '</p>';
 
-		if ( ! $mail_sent ) {
-			return false;
-		}
-		return true;
+		// Send mail.
+		$sent = wp_mail( $email_to, $subject, $body, $headers );
+
+		return (bool) $sent;
 	}
 }
