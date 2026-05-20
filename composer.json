@@ -1,6 +1,6 @@
 {
     "name": "wpconstructor/contact",
-    "description": "Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.",
+    "description": "WPConstructor Contact is a lightweight WordPress plugin that adds a customizable AJAX contact form with reCAPTCHA support, input persistence, and a 5-minute submission cooldown for spam protection.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
     "authors": [
