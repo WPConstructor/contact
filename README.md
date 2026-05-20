@@ -1,4 +1,4 @@
-<h1 align="center">WPConstructor Contact (v0.4)</h1>
+<h1 align="center">WPConstructor Contact</h1>
 
 <p align="center">
   <img src="https://wpconstructor.com/assets/images/wpconstructor-logo-contact.png" alt="WPConstructor Contact Logo" width="400">
@@ -34,9 +34,9 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 7. (Optional) Configure constants in wp-config.php (see Configuration section)
 8. Add the contact form shortcode to any page or post:
 
-"""
+```
 [wpcn_contact]
-"""
+```
 
 ---
 
@@ -44,9 +44,9 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 
 ### Basic shortcode
 
-"""
+```
 [wpcn_contact]
-"""
+```
 
 This displays a contact form with default labels.
 
@@ -56,13 +56,13 @@ This displays a contact form with default labels.
 
 You can customize labels using shortcode attributes:
 
-"""
+```
 [wpcn_contact 
  name="Your Name"
  email="Your Email"
  subject="Subject"
  message="Message"]
-"""
+```
 
 ---
 
@@ -70,9 +70,9 @@ You can customize labels using shortcode attributes:
 
 You can inject custom styles using the css attribute:
 
-"""
+```
 [wpcn_contact css=":root {--wpcn-contact-font-size: 18px;}"]
-"""
+```
 
 ### Useful selectors
 
@@ -115,9 +115,9 @@ To prevent spam and repeated submissions, the plugin enforces a **5-minute coold
 - Submissions during cooldown are blocked
 - An informational message is shown via:
 
-"""
+```
 #wpcn-contact-result.wpcn-contact-info
-"""
+```
 
 ### Purpose
 
@@ -147,18 +147,18 @@ Their entered data (Name, Email, Subject, Message) will still be present.
 
 By default, messages are sent to the WordPress admin email.
 
-"""
+```
 define('WPCN_CONTACT_EMAIL_TO', 'your-email@example.com');
-"""
+```
 
 ---
 
 ### Enable Google reCAPTCHA v3
 
-"""
+```
 define('WPCN_RECAPTCHA_SITE_KEY', 'YOUR_GOOGLE_SITE_KEY');
 define('WPCN_RECAPTCHA_SECRET_KEY', 'YOUR_GOOGLE_SECRET_KEY');
-"""
+```
 
 Once enabled, form submissions are protected by Google reCAPTCHA v3.
 
