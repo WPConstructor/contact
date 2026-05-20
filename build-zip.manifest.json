@@ -1,11 +1,16 @@
 {
-    "base" : "wpcn-unlinker",
-    "zip-file-name" : "wpcn-unlinker.zip",
+    "base" : "wpcn-contact",
+    "zip-file-name" : "wpcn-contact.zip",
     "include":[
-        "/wpcn-unlinker.php",
+        "/wpcn-contact.php",
         "/README.md",
         "/LICENSE.md",
-        "/src/"
+        "/src/",
+        "/docs/",
+        "/assets/",
+        "/vendor/wpconstructor/plugin-version/src/includes/plugin-version.php",
+        "/vendor/autoload.php",
+        "/vendor/composer/"
     ],
     "add-index-php":[
         "/"
