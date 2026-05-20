@@ -18,13 +18,6 @@ namespace WPConstructor\Contact;
 class Shortcode {
 
 	/**
-	 * Whether reCAPTCHA is used.
-	 *
-	 * @var bool
-	 */
-	private bool $using_google_recaptcha = false;
-
-	/**
 	 * Whether inline CSS was already rendered.
 	 *
 	 * @var bool
@@ -74,20 +67,15 @@ class Shortcode {
 
 		$atts = shortcode_atts(
 			array(
-				'name'      => 'Your Name',
-				'email'     => 'Your Email',
-				'subject'   => 'Subject',
-				'message'   => 'Your Message',
-				'css'       => '',
-				'recaptcha' => '',
+				'name'    => __( 'Your Name', 'wpcn-contact' ),
+				'email'   => __( 'Your Email', 'wpcn-contact' ),
+				'subject' => __( 'Subject', 'wpcn-contact' ),
+				'message' => __( 'Your Message', 'wpcn-contact' ),
+				'css'     => '',
 			),
 			$atts,
 			'wpcn_contact'
 		);
-
-		if ( ! empty( $atts['recaptcha'] ) ) {
-			$this->using_google_recaptcha = true;
-		}
 
 		ob_start();
 
