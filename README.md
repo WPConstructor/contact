@@ -1,6 +1,6 @@
 # WPConstructor Contact (v0.4.0)
 
-A lightweight WordPress contact form plugin that provides a simple shortcode-based contact form with customization options, optional Google reCAPTCHA v3 support, AJAX form submission, and persistent form input storage.
+A lightweight WordPress contact form plugin that provides a simple shortcode-based contact form with customization options, optional Google reCAPTCHA v3 support, AJAX form submission, persistent form input storage, and submission rate limiting.
 
 ---
 
@@ -14,6 +14,7 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 - Optional Google reCAPTCHA v3 integration
 - Configurable recipient email address
 - Stores entered form data locally so it is preserved on page reload
+- 5-minute submission cooldown to prevent spam/flooding
 - Lightweight and fast
 
 ---
@@ -100,6 +101,29 @@ The form uses AJAX to submit data asynchronously without refreshing the page.
 
 ---
 
+## Submission Cooldown (Anti-Spam Feature)
+
+To prevent spam and repeated submissions, the plugin enforces a **5-minute cooldown per user**.
+
+### How it works
+
+- After a successful submission, the user must wait 5 minutes before submitting again
+- Submissions during cooldown are blocked
+- An informational message is shown via:
+
+"""
+#wpcn-contact-result.wpcn-contact-info
+"""
+
+### Purpose
+
+- Prevents spam flooding
+- Reduces server load
+- Improves email deliverability
+- Protects against bot abuse
+
+---
+
 ## Data Persistence Feature
 
 The plugin automatically stores form input values in the browser.
@@ -152,8 +176,9 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 
 - Sends email submissions to configured recipient
 - Uses WordPress mail system
-- Displays success/error messages dynamically (AJAX)
+- Displays success/error/info messages dynamically (AJAX)
 - Preserves user input across page reloads
+- Enforces 5-minute submission cooldown per user
 - Optional spam protection via reCAPTCHA v3
 
 ---
@@ -169,6 +194,10 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 - Check for theme or plugin script conflicts
 - Disable caching/minification temporarily
 
+### Form blocked due to cooldown
+- Wait 5 minutes before submitting again
+- Check browser storage if testing repeatedly
+
 ### Form not saving data on reload
 - Ensure JavaScript is enabled in the browser
 - Check for caching conflicts
@@ -181,7 +210,7 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 
 ## License
 
-WPConstructor Contact is released under GPL 3.0 or later licensing terms. See [LICENSE.md](LICENSE.md) for details.
+WPConstructor Contact is released under GPL 3.0 or later licensing terms. See LICENSE.md for details.
 
 ---
 
