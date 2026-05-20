@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# ------------------------------------------------------------------------------
+# Git Pre-commit Hook: Validates staging area and branch safety before committing.
+# ------------------------------------------------------------------------------
+
 echo "🔍 Running pre-commit checks..."
 
 # -----------------------------
