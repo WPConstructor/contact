@@ -3,7 +3,7 @@
  * Plugin Name: WPConstructor Contact
  * Plugin URI: https://wpconstructor.com/plugins/wpconstructor-contact/
  * Description: WPConstructor Contact is a lightweight WordPress plugin that adds a customizable AJAX contact form with reCAPTCHA support, input persistence, and a 5-minute submission cooldown for spam protection.
- * Version: 0.4.0
+ * Version: 0.4.1
  * Requires at least: 6.0
  * Requires PHP: 8.2
  * Author: WPConstructor
