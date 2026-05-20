@@ -67,7 +67,7 @@ class Bootstrap {
 		$obj  = new HandleRequest();
 		$data = $obj->handle();
 		if ( $data ) {
-			if ( Send::send( $data ) === false ) {
+			if ( Send::send( $data ) ) {
 				Cooldown::set_cool_down();
 				AjaxReturn::success( __( 'Thank you for your message!', 'wpcn-contact' ) );
 			} else {
