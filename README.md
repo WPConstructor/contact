@@ -1,7 +1,7 @@
 <h1 align="center">WPConstructor Contact (v0.4)</h1>
 
 <p align="center">
-  <img src="https://wpconstructor.com/assets/images/wpconstructor-contact-logo.png" alt="WPConstructor Contact Logo" width="400">
+  <img src="https://wpconstructor.com/assets/images/wpconstructor-logo-contact.png" alt="WPConstructor Contact Logo" width="400">
 </p>
 
 A lightweight WordPress contact form plugin that provides a simple shortcode-based contact form with customization options, optional Google reCAPTCHA v3 support, AJAX form submission, persistent form input storage, and submission rate limiting.
