@@ -35,14 +35,15 @@ class Send {
 		}
 
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-		if ( ! empty( $email ) ) {
-			$headers[] = "Reply-To: $name <$email>";
-		}
 
 		$name    = $request['name'];
 		$email   = $request['email'];
 		$message = $request['message'];
 		$subject = $request['subject'];
+
+		if ( ! empty( $email ) ) {
+			$headers[] = "Reply-To: $name <$email>";
+		}
 
 		// Build email body and send.
 		$body      = nl2br( "From: $name\nEmail: $email\n\nMessage:\n$message" );
@@ -51,9 +52,6 @@ class Send {
 		if ( ! $mail_sent ) {
 			return false;
 		}
-
-		Cooldown::set_cooldown();
-
 		return true;
 	}
 }

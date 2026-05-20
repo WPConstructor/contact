@@ -34,7 +34,7 @@ class Grecaptcha {
 	 * @param string $type The type of key to retrieve ('secret' or 'site'). Defaults to 'secret'.
 	 * @return string|false The requested key if defined, or false if not set.
 	 */
-	public static function get_key( string $type = 'secret' ): string {
+	public static function get_key( string $type = 'secret' ): string|false {
 		if ( 'secret' === $type ) {
 			$secret_key = defined( 'WPCN_RECAPTCHA_SECRET_KEY' ) ? WPCN_RECAPTCHA_SECRET_KEY : false;
 			return $secret_key;

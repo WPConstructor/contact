@@ -18,13 +18,6 @@ namespace WPConstructor\Contact;
 class Enqueue {
 
 	/**
-	 * Whether Google reCAPTCHA is required.
-	 *
-	 * @var bool
-	 */
-	private bool $using_google_recaptcha = false;
-
-	/**
 	 * Constructor.
 	 */
 	public function __construct() {
