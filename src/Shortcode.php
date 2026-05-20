@@ -212,8 +212,7 @@ class Shortcode {
 
 			<?php if ( ! empty( $atts['name'] ) ) : ?>
 				<p>
-					<label>
-						<?php echo esc_html( $atts['name'] ); ?>
+					<label><?php echo esc_html( $atts['name'] ); ?>
 						<br>
 						<input type="text" name="wpcn_contact_name" required>
 					</label>
@@ -222,8 +221,7 @@ class Shortcode {
 
 			<?php if ( ! empty( $atts['email'] ) ) : ?>
 				<p>
-					<label>
-						<?php echo esc_html( $atts['email'] ); ?>
+					<label><?php echo esc_html( $atts['email'] ); ?>
 						<br>
 						<input type="email" name="wpcn_contact_email" required>
 					</label>
@@ -232,8 +230,7 @@ class Shortcode {
 
 			<?php if ( ! empty( $atts['subject'] ) ) : ?>
 				<p>
-					<label>
-						<?php echo esc_html( $atts['subject'] ); ?>
+					<label><?php echo esc_html( $atts['subject'] ); ?>
 						<br>
 						<input type="text" name="wpcn_contact_subject" required>
 					</label>
@@ -247,8 +244,7 @@ class Shortcode {
 			<div class="wpcn-contact-right">
 
 				<p>
-					<label>
-						<?php echo esc_html( $atts['message'] ); ?>
+					<label><?php echo esc_html( $atts['message'] ); ?>
 						<br>
 						<textarea name="wpcn_contact_message" rows="6" required></textarea>
 					</label>
@@ -256,7 +252,7 @@ class Shortcode {
 
 				<p>
 					<button type="submit">
-						Send
+						<?php echo wp_kses_post( __( 'Send', 'wpcn-contact' ) ); ?>
 					</button>
 				</p>
 

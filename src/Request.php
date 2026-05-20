@@ -26,12 +26,12 @@ class Request {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
 
 		// Sanitize and extract form fields.
-		$name        = sanitize_text_field( isset( $_POST['wpcn_contact_name'] ) ? wp_unslash( $_POST['wpcn_contact_name'] ) : '' );
-		$email       = sanitize_text_field( isset( $_POST['wpcn_contact_email'] ) ? wp_unslash( $_POST['wpcn_contact_email'] ) : '' );
-		$email_valid = sanitize_email( $email );
-		$subject     = sanitize_text_field( isset( $_POST['wpcn_contact_subject'] ) ? wp_unslash( $_POST['wpcn_contact_subject'] ) : '' );
-		$message     = sanitize_textarea_field( isset( $_POST['wpcn_contact_message'] ) ? wp_unslash( $_POST['wpcn_contact_message'] ) : '' );
-		$recaptcha   = sanitize_text_field( isset( $_POST['wpcn_contact_recaptcha'] ) ? wp_unslash( $_POST['wpcn_contact_recaptcha'] ) : '' );
+		$name        = \sanitize_text_field( isset( $_POST['wpcn_contact_name'] ) ? \wp_unslash( $_POST['wpcn_contact_name'] ) : '' );
+		$email       = \sanitize_text_field( isset( $_POST['wpcn_contact_email'] ) ? \wp_unslash( $_POST['wpcn_contact_email'] ) : '' );
+		$email_valid = \sanitize_email( $email );
+		$subject     = \sanitize_text_field( isset( $_POST['wpcn_contact_subject'] ) ? \wp_unslash( $_POST['wpcn_contact_subject'] ) : '' );
+		$message     = \sanitize_textarea_field( isset( $_POST['wpcn_contact_message'] ) ? \wp_unslash( $_POST['wpcn_contact_message'] ) : '' );
+		$recaptcha   = \sanitize_text_field( isset( $_POST['wpcn_contact_recaptcha'] ) ? \wp_unslash( $_POST['wpcn_contact_recaptcha'] ) : '' );
 
 		// phpcs:enable
 
