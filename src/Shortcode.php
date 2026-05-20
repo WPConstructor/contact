@@ -82,11 +82,11 @@ class Shortcode {
 		if ( ! $this->css_done ) :
 			?>
 			<style>
-				:root {
+				:root {	
 					--wpcn-contact-font-size: 18px;
 				}
 				#wpcn-contact-result {
-					width:100%;
+					width:auto;
 					padding:10px;
 					text-align:center;
 					background:#eee;
@@ -108,25 +108,25 @@ class Shortcode {
 
 				.wpcn-contact-form {
 					display: flex;
-					flex-wrap: wrap;
-					gap: 50px;
 				}
 
 				.wpcn-contact-left,
 				.wpcn-contact-right {
-					flex: 0 0 calc(50% - 50px);
+					flex:1;
 				}
 
 				.wpcn-contact-form input {
 					width: 100%;
-					max-width: 300px;
+					box-sizing: border-box;
+					max-width: 350px;
 					padding: 4px;
 					font-size:var(--wpcn-contact-font-size);
 				}
 
 				.wpcn-contact-form textarea {
 					width: 100%;
-					max-width: 500px;
+					box-sizing: border-box;
+					max-width: 450px;
 					height: 200px;
 					padding: 4px;
 					border-radius: 5px;
@@ -134,7 +134,7 @@ class Shortcode {
 				}
 				@media (max-width: 781px) {
 					.wpcn-contact-form {
-						flex-direction: column;
+						display:block;
 					}
 				}
 			</style>
@@ -202,7 +202,7 @@ class Shortcode {
 		endif;
 		?>
 
-		<div id="wpcn-contact-result" class="wpcn-contact-info"><noscript>Please enable JavaScript</noscript> Loading... </div>
+		<p id="wpcn-contact-result" class="wpcn-contact-info"><noscript>Please enable JavaScript</noscript> Loading... </p>
 
 		<form method="post" class="wpcn-contact-form" id="wpcn-contact-form">
 
