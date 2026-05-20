@@ -5,33 +5,33 @@
  * Handles request validation, reCAPTCHA verification, and rate limiting.
  *
  * @package WPConstructor\Contact
- * @since 1.0.0
  */
 
 namespace WPConstructor\Contact;
 
 /**
  * Class Request
+ *
+ * Handles the extraction, sanitization, and validation of contact form request data.
  */
 class Request {
 
 	/**
 	 * Function to check and get the request.
 	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
-	 *
 	 * @return array|false Sanitized data or triggers error (returns false).
 	 */
 	public function get_check_request() {
+		// The nonce has already been checked.
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
 
 		// Sanitize and extract form fields.
-		$name      = sanitize_text_field( isset( $_POST['wpcn_name'] ) ? wp_unslash( $_POST['wpcn_name'] ) : '' );
-		$email     = sanitize_email( isset( $_POST['wpcn_email'] ) ? wp_unslash( $_POST['wpcn_email'] ) : '' );
-		$subject   = sanitize_text_field( isset( $_POST['wpcn_subject'] ) ? wp_unslash( $_POST['wpcn_subject'] ) : '' );
-		$message   = sanitize_textarea_field( isset( $_POST['wpcn_message'] ) ? wp_unslash( $_POST['wpcn_message'] ) : '' );
-		$recaptcha = sanitize_text_field( isset( $_POST['wpcn_recaptcha'] ) ? wp_unslash( $_POST['wpcn_recaptcha'] ) : '' );
+		$name        = sanitize_text_field( isset( $_POST['wpcn_contact_name'] ) ? wp_unslash( $_POST['wpcn_contact_name'] ) : '' );
+		$email       = sanitize_text_field( isset( $_POST['wpcn_contact_email'] ) ? wp_unslash( $_POST['wpcn_contact_email'] ) : '' );
+		$email_valid = sanitize_email( $email );
+		$subject     = sanitize_text_field( isset( $_POST['wpcn_contact_subject'] ) ? wp_unslash( $_POST['wpcn_contact_subject'] ) : '' );
+		$message     = sanitize_textarea_field( isset( $_POST['wpcn_contact_message'] ) ? wp_unslash( $_POST['wpcn_contact_message'] ) : '' );
+		$recaptcha   = sanitize_text_field( isset( $_POST['wpcn_contact_recaptcha'] ) ? wp_unslash( $_POST['wpcn_contact_recaptcha'] ) : '' );
 
 		// phpcs:enable
 
@@ -41,8 +41,11 @@ class Request {
 			'' === trim( $subject ) ||
 			'' === trim( $message )
 		) {
-			$this->error( __( 'You must fill out all fields.', 'wpcn-contact' ) );
 			return false;
+		}
+
+		if ( '' === $email_valid ) {
+			AjaxReturn::error( __( 'Invalid email address.', 'wpcn-contact' ) );
 		}
 
 		return compact( 'name', 'email', 'subject', 'message', 'recaptcha' );
@@ -51,16 +54,13 @@ class Request {
 	/**
 	 * Checks recaptcha (v3).
 	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
-	 *
 	 * @param string $recaptcha_token The token from the frontend.
 	 * @param string $ip              The IP address.
 	 * @return bool
 	 */
 	public function check_recaptcha( $recaptcha_token, $ip ) {
 
-		$secret_key = defined( 'WPCONSTR_RECAPTCHA_SECRET_KEY' ) ? WPCONSTR_RECAPTCHA_SECRET_KEY : '';
+		$secret_key = Grecaptcha::get_key();
 		$min_score  = 0.5;
 
 		$response = \wp_remote_post(

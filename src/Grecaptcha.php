@@ -5,7 +5,6 @@
  * Handles the server-side validation of reCAPTCHA tokens with Google's API.
  *
  * @package WPConstructor\Contact
- * @since 1.0.0
  */
 
 namespace WPConstructor\Contact;
@@ -20,42 +19,32 @@ class Grecaptcha {
 	/**
 	 * Check if reCAPTCHA keys are configured.
 	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
-	 *
 	 * @return bool True if both secret key and site key are defined, false otherwise.
 	 */
 	public static function is_set(): bool {
 		if ( self::get_key( 'secret' ) && self::get_key( 'site' ) ) {
 			return true;
-		} else {
-			return false;
 		}
+		return false;
 	}
 
 	/**
 	 * Retrieve the reCAPTCHA secret or site key.
-	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
 	 *
 	 * @param string $type The type of key to retrieve ('secret' or 'site'). Defaults to 'secret'.
 	 * @return string|false The requested key if defined, or false if not set.
 	 */
 	public static function get_key( string $type = 'secret' ): string {
 		if ( 'secret' === $type ) {
-			$secret_key = defined( 'WPCONSTR_RECAPTCHA_SECRET_KEY' ) ? WPCONSTR_RECAPTCHA_SECRET_KEY : false;
+			$secret_key = defined( 'WPCN_RECAPTCHA_SECRET_KEY' ) ? WPCN_RECAPTCHA_SECRET_KEY : false;
 			return $secret_key;
 		}
-		$site_key = defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) ? WPCONSTR_RECAPTCHA_SITE_KEY : false;
+		$site_key = defined( 'WPCN_RECAPTCHA_SITE_KEY' ) ? WPCN_RECAPTCHA_SITE_KEY : false;
 		return $site_key;
 	}
 
 	/**
 	 * Verifies the reCAPTCHA token with Google API.
-	 *
-	 * @version 1.0.0
-	 * @since 1.0.0
 	 *
 	 * @param string $recaptcha_token The token received from the frontend.
 	 * @param string $ip              The client's IP address. 'get' (default) to get it from the UserIP Class.
@@ -64,7 +53,11 @@ class Grecaptcha {
 	public static function check_recaptcha( string $recaptcha_token, string $ip = 'get' ): bool {
 
 		if ( 'get' === $ip ) {
-			$ip = UserIP::get();
+			$ip = UserIP::get_ip();
+		}
+
+		if ( false === $ip ) {
+			AjaxReturn::error( __( 'Failed to retrieve client IP address!', 'wpcn-contact' ) );
 		}
 
 		$secret_key = self::get_key();

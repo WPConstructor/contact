@@ -5,7 +5,7 @@
  * Description: Simple AJAX contact form with reCAPTCHA and 5-minute submission cooldown.
  * Version: 0.3.0
  * Requires at least: 6.0
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * Author: WPConstructor
  * Author URI: https://wpconstructor.com
  * License: GPL-3.0-or-later http://www.gnu.org/licenses/gpl-3.0.txt
@@ -24,8 +24,6 @@
  * of this plugin.
  *
  * @author     WPConstructor
- * @version    1.0.0 
- * @since      1.0.0 
  */
 
 namespace WPConstructor\Contact;

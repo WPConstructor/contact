@@ -10,7 +10,7 @@
 namespace WPConstructor\Contact;
 
 /**
- * Bootstrap class (Normal).
+ * Bootstrap class.
  *
  * Initializes the plugin by registering hooks and shortcodes.
  */
@@ -30,17 +30,19 @@ class Bootstrap {
 	 */
 	private function hooks(): void {
 
-		// AJAX handler.
+		// AJAX handler for logged in users.
 		add_action(
 			'wp_ajax_wpcn_contact_send',
 			array( $this, 'handle_ajax' )
 		);
 
+		// AJAX handler for not logged in users.
 		add_action(
 			'wp_ajax_nopriv_wpcn_contact_send',
 			array( $this, 'handle_ajax' )
 		);
 
+		// Initialize shortcode.
 		add_action(
 			'init',
 			array( $this, 'init_shortcode' )
@@ -53,7 +55,7 @@ class Bootstrap {
 	 * @return void
 	 */
 	public function init_shortcode(): void {
-		Shortcode::instance();
+		new Shortcode();
 	}
 
 	/**
@@ -62,6 +64,15 @@ class Bootstrap {
 	 * @return void
 	 */
 	public function handle_ajax(): void {
-		// Add init ajax.
+		$obj  = new HandleRequest();
+		$data = $obj->handle();
+		if ( $data ) {
+			if ( Send::send( $data ) === false ) {
+				Cooldown::set_cool_down();
+				AjaxReturn::success( __( 'Thank you for your message!', 'wpcn-contact' ) );
+			} else {
+				AjaxReturn::error( __( 'Error sending email!', 'wpcn-contact' ) );
+			}
+		}
 	}
 }

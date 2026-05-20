@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 /**
  * Shortcode handler for WPConstructor Contact.
  *
@@ -6,26 +6,16 @@
  * and renders the contact form output.
  *
  * @package WPConstructor\Contact
- * @author WPConstructor
- * @license GPL-3.0-or-later
- * @since 1.0.0
  */
-
-// phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 
 namespace WPConstructor\Contact;
 
 /**
- * Shortcode class.
+ * Shortcode handler class.
+ *
+ * Manages the registration and rendering of the contact form shortcode.
  */
 class Shortcode {
-
-	/**
-	 * Singleton instance.
-	 *
-	 * @var Shortcode|null
-	 */
-	private static ?Shortcode $instance = null;
 
 	/**
 	 * Whether reCAPTCHA is used.
@@ -49,23 +39,9 @@ class Shortcode {
 	private bool $enqueued = false;
 
 	/**
-	 * Get singleton instance.
-	 *
-	 * @return Shortcode
-	 */
-	public static function instance(): Shortcode {
-
-		if ( null === self::$instance ) {
-			self::$instance = new self();
-		}
-
-		return self::$instance;
-	}
-
-	/**
 	 * Constructor.
 	 */
-	private function __construct() {
+	public function __construct() {
 		$this->register_shortcode();
 	}
 
@@ -118,6 +94,30 @@ class Shortcode {
 		if ( ! $this->css_done ) :
 			?>
 			<style>
+				:root {
+					--wpcn-contact-font-size: 18px;
+				}
+				#wpcn-contact-result {
+					width:100%;
+					padding:10px;
+					text-align:center;
+					background:#eee;
+					border-radius: 5px;
+					font-size:var(--wpcn-contact-font-size);
+				}
+				#wpcn-contact-result.wpcn-contact-error{
+					border: 2px solid red;
+					color:red;
+				}
+				#wpcn-contact-result.wpcn-contact-success{
+					border: 2px solid green;
+					color:green;
+				}
+				#wpcn-contact-result.wpcn-contact-info{
+					border: 2px solid blue;
+					color:blue;
+				}
+
 				.wpcn-contact-form {
 					display: flex;
 					flex-wrap: wrap;
@@ -133,15 +133,21 @@ class Shortcode {
 					width: 100%;
 					max-width: 300px;
 					padding: 4px;
-					font-size: 15px;
+					font-size:var(--wpcn-contact-font-size);
 				}
 
 				.wpcn-contact-form textarea {
 					width: 100%;
+					max-width: 500px;
 					height: 200px;
 					padding: 4px;
 					border-radius: 5px;
-					font-size: 15px;
+					font-size:var(--wpcn-contact-font-size);
+				}
+				@media (max-width: 781px) {
+					.wpcn-contact-form {
+						flex-direction: column;
+					}
 				}
 			</style>
 			<?php
@@ -149,6 +155,55 @@ class Shortcode {
 			$this->css_done = true;
 
 		endif;
+
+		if ( 'wpcn' === $atts['css'] ) {
+			$atts['css'] = '
+				.wpcn-contact-form input, .wpcn-contact-form textarea {
+					background-color: #11151f;
+					border: 1px solid #a6b03a;
+					border-radius: 5px;
+					color: #f9f9f9;
+				}
+				.wpcn-contact-form textarea{
+					font-size:16px;
+					font-family:sans-serif;
+					resize:none;
+				}
+
+				.wpcn-contact-form label{
+					color: #f9f9f9;
+				}
+				.wpcn-contact-form button{
+					background-color: #11151f;
+					padding:6px 15px;
+					border: 1px solid #a6b03a;
+					border-radius: 5px;
+					color: #f9f9f9;
+					font-size:var(--wpcn-contact-font-size);
+					cursor: pointer;
+				}
+				.wpcn-contact-form button:hover{
+					background-color: #a6b03a;
+					color: #11151f;
+				}
+				#wpcn-contact-result {
+					background-color:#11151f;
+					border-radius: 8px;
+				}
+				#wpcn-contact-result.wpcn-contact-error{
+					border: 3px solid #c36a82;
+					color:#e887a1;
+				}
+				#wpcn-contact-result.wpcn-contact-success{
+					border: 2px solid #77c36a;
+					color:#96e589;
+				}
+				#wpcn-contact-result.wpcn-contact-info{
+					border: 2px solid #6b6ac3;
+					color:#9f9ff4;
+				}
+			';
+		}
 
 		if ( ! empty( $atts['css'] ) ) :
 			?>
@@ -159,7 +214,9 @@ class Shortcode {
 		endif;
 		?>
 
-		<form method="post" class="wpcn-contact-form" id="wpcn-contact-form" action="?action=wpcn_contact_send">
+		<div id="wpcn-contact-result" class="wpcn-contact-info"><noscript>Please enable JavaScript</noscript> Loading... </div>
+
+		<form method="post" class="wpcn-contact-form" id="wpcn-contact-form">
 
 			<?php if ( ! empty( $atts['name'] ) || ! empty( $atts['email'] ) || ! empty( $atts['subject'] ) ) : ?>
 				<div class="wpcn-contact-left">
@@ -170,7 +227,7 @@ class Shortcode {
 					<label>
 						<?php echo esc_html( $atts['name'] ); ?>
 						<br>
-						<input type="text" name="wpcn_name" required>
+						<input type="text" name="wpcn_contact_name" required>
 					</label>
 				</p>
 			<?php endif; ?>
@@ -180,7 +237,7 @@ class Shortcode {
 					<label>
 						<?php echo esc_html( $atts['email'] ); ?>
 						<br>
-						<input type="email" name="wpcn_email" required>
+						<input type="email" name="wpcn_contact_email" required>
 					</label>
 				</p>
 			<?php endif; ?>
@@ -190,7 +247,7 @@ class Shortcode {
 					<label>
 						<?php echo esc_html( $atts['subject'] ); ?>
 						<br>
-						<input type="text" name="wpcn_subject">
+						<input type="text" name="wpcn_contact_subject" required>
 					</label>
 				</p>
 			<?php endif; ?>
@@ -205,7 +262,7 @@ class Shortcode {
 					<label>
 						<?php echo esc_html( $atts['message'] ); ?>
 						<br>
-						<textarea name="wpcn_message" rows="6" required></textarea>
+						<textarea name="wpcn_contact_message" rows="6" required></textarea>
 					</label>
 				</p>
 
@@ -216,11 +273,9 @@ class Shortcode {
 				</p>
 
 			</div>
-
-			<div id="wpcon-contact-result"></div>
-
-			<input type="hidden" name="wpcn_recaptcha" id="wpcn_recaptcha">
-			<?php wp_nonce_field( 'wpcn_contact_send', 'wpcn_nonce' ); ?>
+			<input type="text" id="wpcn_contact_website" name="wpcn_contact_website" value="" style="display:none;">
+			<input type="hidden" id="wpcn_contact_recaptcha" name="wpcn_contact_recaptcha" value="">
+			<?php wp_nonce_field( 'wpcn_contact_send', 'wpcn_contact_nonce' ); ?>
 
 		</form>
 

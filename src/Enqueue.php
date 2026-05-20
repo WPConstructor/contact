@@ -1,17 +1,12 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 /**
  * Frontend asset loader for WPConstructor Contact.
  *
  * Handles enqueuing of frontend scripts and styles, including
  * AJAX localization and optional Google reCAPTCHA loading.
  *
- * This class handles the registration and enqueuing of frontend assets.
- *
  * @package WPConstructor\Contact
- * @since 1.0.0
  */
-
-// phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 
 namespace WPConstructor\Contact;
 
@@ -72,16 +67,20 @@ class Enqueue {
 			'wpcn-contact',
 			'wpcnContact',
 			array(
-				'ajaxurl'            => admin_url( 'admin-ajax.php' ),
-				'nonce'              => wp_create_nonce( 'wpcn_contact_send' ),
-				'recaptcha_site_key' => defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) ? WPCONSTR_RECAPTCHA_SITE_KEY : '',
+				'ajaxurl'              => admin_url( 'admin-ajax.php' ),
+				'nonce'                => wp_create_nonce( 'wpcn_contact_send' ),
+				'siteKey'              => Grecaptcha::get_key( 'site' ),
+				'pleaseFillOutTheForm' => __( 'Please fill out the form (all fields are required).', 'wpcn-contact' ),
+				'clickTheSendButton'   => __( 'Ready to submit? Click the send button.', 'wpcn-contact' ),
+				'anErrorOccured'       => __( 'An error occurred.', 'wpcn-contact' ),
+				'sendingMessage'       => __( 'Sending message...', 'wpcn-contact' ),
 			)
 		);
 
-		if ( defined( 'WPCONSTR_RECAPTCHA_SITE_KEY' ) && ! empty( WPCONSTR_RECAPTCHA_SITE_KEY ) ) {
+		if ( Grecaptcha::is_set() ) {
 			wp_enqueue_script(
 				'google-recaptcha',
-				'https://www.google.com/recaptcha/api.js?render=' . WPCONSTR_RECAPTCHA_SITE_KEY,
+				'https://www.google.com/recaptcha/api.js?render=' . Grecaptcha::get_key( 'site' ),
 				array(),
 				'1.0.0',
 				true

@@ -1,18 +1,17 @@
 <?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,WordPress.Files.FileName
 /**
- * IP detection utility.
+ * User IP detection utility.
  *
  * Provides a secure way to retrieve the client IP address in WordPress
  * environments, with optional Cloudflare support.
  *
  * @package WPConstructor\Contact
- * @since 1.0.0
  */
 
 namespace WPConstructor\Contact;
 
 /**
- * Class Ip
+ * Class UserIP
  *
  * Handles safe retrieval of the client IP address.
  */
