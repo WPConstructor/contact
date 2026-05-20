@@ -71,6 +71,5 @@ jobs:
           files: |
             cloc/cloc-current.txt
             cloc/cloc-diff.md
-          body_path: cloc/cloc-diff.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
