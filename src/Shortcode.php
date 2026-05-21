@@ -108,6 +108,7 @@ class Shortcode {
 
 				.wpcn-contact-form {
 					display: flex;
+					gap:25px;
 				}
 
 				.wpcn-contact-left,
