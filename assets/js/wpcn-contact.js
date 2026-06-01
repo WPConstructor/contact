@@ -132,6 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 			const value = sessionStorage.getItem('wpcn_contact_' + field.name);
 
+			if (field.name === 'wpcn_contact_nonce' || field.name === 'wpcn_contact_recaptcha' || field.name === '_wp_http_referer'){
+				return;
+			}
+
 			if (value !== null) {
 				field.value = value;
 			}
