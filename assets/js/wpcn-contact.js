@@ -178,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 				result.classList.remove('wpcn-contact-error');
 				result.classList.add('wpcn-contact-success');
 				result.textContent = res.data.message;
+				result.style.display = 'block';
 				scrollToContactResultIfNeeded();
 				form.style.display = 'none';
 				form.reset();
