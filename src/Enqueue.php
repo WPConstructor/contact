@@ -60,13 +60,11 @@ class Enqueue {
 			'wpcn-contact',
 			'wpcnContact',
 			array(
-				'ajaxurl'              => admin_url( 'admin-ajax.php' ),
-				'nonce'                => wp_create_nonce( 'wpcn_contact_send' ),
-				'siteKey'              => Grecaptcha::get_key( 'site' ),
-				'pleaseFillOutTheForm' => __( 'Please fill out the form (all fields are required).', 'wpcn-contact' ),
-				'clickTheSendButton'   => __( 'Ready to submit? Click the send button.', 'wpcn-contact' ),
-				'anErrorOccured'       => __( 'An error occurred.', 'wpcn-contact' ),
-				'sendingMessage'       => __( 'Sending message...', 'wpcn-contact' ),
+				'ajaxurl'        => admin_url( 'admin-ajax.php' ),
+				'nonce'          => wp_create_nonce( 'wpcn_contact_send' ),
+				'siteKey'        => Grecaptcha::get_key( 'site' ),
+				'anErrorOccured' => __( 'An error occurred.', 'wpcn-contact' ),
+				'sendingMessage' => __( 'Sending message...', 'wpcn-contact' ),
 			)
 		);
 

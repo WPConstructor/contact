@@ -44,18 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	/**
 	 * Displays an info message in the result container.
 	 */
-	const doInfo = () => {
-		if (!allFieldsFilled()) {
-			result.classList.remove('wpcn-contact-error');
-			result.classList.remove('wpcn-contact-success');
-			result.classList.add('wpcn-contact-info');
-			result.textContent = wpcnContact.pleaseFillOutTheForm;
-		} else {
-			result.classList.remove('wpcn-contact-error');
-			result.classList.remove('wpcn-contact-success');
-			result.classList.add('wpcn-contact-info');
-			result.textContent = wpcnContact.clickTheSendButton;
-		}
+	const clearInfo = () => {
+		result.style.display = 'none';
 	};
 
 	const initOnChange = () => {
@@ -72,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 
 		function handleFieldChange() {
-			doInfo();
+			clearInfo();
 		}
 	};
 
@@ -108,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	 * @param {string} message - The error message to display.
 	 */
 	const doError = (message) => {
+		result.style.display = 'block';
 		result.classList.remove('wpcn-contact-info');
 		result.classList.remove('wpcn-contact-success');
 		result.classList.add('wpcn-contact-error');
@@ -117,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			result.classList.remove('wpcn-contact-error');
 			result.classList.remove('wpcn-contact-success');
 			sessionStorage.removeItem('wpcn_contact_error_message');
-			doInfo();
+			clearInfo();
 		}, 11000);
 	};
 
@@ -145,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (errorMessage !== null) {
 			doError(errorMessage);
 		} else {
-			doInfo();
+			clearInfo();
 		}
 	};
 
