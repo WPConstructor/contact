@@ -209,11 +209,18 @@ Please use the appropriate section:
 
 - 💬 **Discussions** — For questions, ideas, general discussions, feedback, and community conversations:  
   [Join the Discussion](https://github.com/WPConstructor/community/discussions)
+<br><br>
 
----
+## Change Log
+- Version 0.4.3 - 5th July 2026:
+  - Only shows message when there is an error or is successfully sent.
+
+- Version 0.4.1 - 21st Mai 2026 
+  - First MVP, usable version.
+<br><br>
 
 ## Plugin Info
 
 - Name: WPConstructor Contact
-- Version: 0.4
+- Version: 0.4.3
 - Type: WordPress Plugin
