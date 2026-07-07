@@ -5,8 +5,7 @@
 </p>
 
 A lightweight WordPress contact form plugin that provides a simple shortcode-based contact form with customization options, optional Google reCAPTCHA v3 support, AJAX form submission, persistent form input storage, and submission rate limiting.
-
----
+<br><br>
 
 ## Features
 
@@ -20,8 +19,7 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 - Stores entered form data locally so it is preserved on page reload
 - 5-minute submission cooldown to prevent spam/flooding
 - Lightweight and fast
-
----
+<br><br>
 
 ## Installation
 
@@ -37,8 +35,7 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 ```
 [wpcn_contact]
 ```
-
----
+<br><br>
 
 ## Usage
 
@@ -49,8 +46,6 @@ A lightweight WordPress contact form plugin that provides a simple shortcode-bas
 ```
 
 This displays a contact form with default labels.
-
----
 
 ### Custom field labels
 
@@ -64,8 +59,6 @@ You can customize labels using shortcode attributes:
  message="Message"]
 ```
 
----
-
 ### Custom CSS
 
 You can inject custom styles using the css attribute:
@@ -76,15 +69,14 @@ You can inject custom styles using the css attribute:
 
 ### Useful selectors
 
-- .wpcn-contact-form input – input fields
+- `.wpcn-contact-form input` – input fields
 - .wpcn-contact-form textarea – message field
 - .wpcn-contact-form button – submit button
 - #wpcn-contact-result – message output container
 - #wpcn-contact-result.wpcn-contact-success – success message
 - #wpcn-contact-result.wpcn-contact-error – error message
 - #wpcn-contact-result.wpcn-contact-info – info message
-
----
+<br><br>
 
 ## AJAX Submission
 
@@ -102,8 +94,7 @@ The form uses AJAX to submit data asynchronously without refreshing the page.
 - Form data is sent via background request
 - Success or error messages are displayed dynamically
 - Form fields remain intact unless submission succeeds
-
----
+<br><br>
 
 ## Submission Cooldown (Anti-Spam Feature)
 
@@ -125,8 +116,7 @@ To prevent spam and repeated submissions, the plugin enforces a **5-minute coold
 - Reduces server load
 - Improves email deliverability
 - Protects against bot abuse
-
----
+<br><br>
 
 ## Data Persistence Feature
 
@@ -138,10 +128,9 @@ The plugin automatically stores form input values in the browser.
 - Or accidentally navigates away and returns
 
 Their entered data (Name, Email, Subject, Message) will still be present.
+<br><br>
 
----
-
-## Configuration (wp-config.php)
+## Configuration (Add define code to `wp-config.php`)
 
 ### Change recipient email
 
@@ -151,8 +140,6 @@ By default, messages are sent to the WordPress admin email.
 define('WPCN_CONTACT_EMAIL_TO', 'your-email@example.com');
 ```
 
----
-
 ### Enable Google reCAPTCHA v3
 
 ```
@@ -161,8 +148,7 @@ define('WPCN_RECAPTCHA_SECRET_KEY', 'YOUR_GOOGLE_SECRET_KEY');
 ```
 
 Once enabled, form submissions are protected by Google reCAPTCHA v3.
-
----
+<br><br>
 
 ## Shortcode Reference
 
@@ -173,8 +159,7 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 | subject | Label for Subject field | subject="Topic" |
 | message | Label for Message field | message="Your Message" |
 | css | Custom CSS injection | css="input {font-size:16px;}" |
-
----
+<br><br>
 
 ## Form Behavior
 
@@ -184,8 +169,7 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 - Preserves user input across page reloads
 - Enforces 5-minute submission cooldown per user
 - Optional spam protection via reCAPTCHA v3
-
----
+<br><br>
 
 ## Troubleshooting
 
@@ -209,12 +193,22 @@ Once enabled, form submissions are protected by Google reCAPTCHA v3.
 ### reCAPTCHA not working
 - Verify both keys are correctly set in wp-config.php
 - Ensure domain is registered in Google reCAPTCHA console
-
----
+<br><br>
 
 ## License
 
 WPConstructor Contact is released under GPL 3.0 or later licensing terms. See LICENSE.md for details.
+<br><br>
+
+## 💬 Support & Feedback
+
+Please use the appropriate section:
+
+- 🐛 **Issues** — For bug reports, technical problems, and feature requests related to a specific plugin or code repository:  
+  [Create an Issue](https://github.com/WPConstructor/contact/issues)
+
+- 💬 **Discussions** — For questions, ideas, general discussions, feedback, and community conversations:  
+  [Join the Discussion](https://github.com/WPConstructor/community/discussions)
 
 ---
 
